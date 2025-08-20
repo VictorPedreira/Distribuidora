@@ -28,6 +28,9 @@ class Location:
             base_unload (int): Base time required for unloading operations
             delta (int): Time multiplier for unloading based on units
         """
+        # Aqui ele está definindo os atributos do Location, que são o ID da localização, o tempo base de carga e descarga, o delta e o gamma.
+        # Além disso, temos a definição de duas filas, uma para carga e outra para descarga, que são utilizadas para gerenciar os pedidos que estão na fila de processamento.
+        # Esses atributos são utilizados para calcular o tempo total de carga e descarga dos pedidos na localização, juntamente com os multiplicadores gamma e delta.
         self.location_id = location_id
         self.base_load = base_load
         self.gamma = gamma
@@ -46,6 +49,8 @@ class Location:
         Returns:
             int: Total loading time (base_load + gamma * units)
         """
+        # Aqui temos o calculo do tempo total de carga, que é o tempo base de carga padrão + o multiplicador gamma que é para a carga * a quantidade de unidades.
+        # Esse método é utilizado para calcular o tempo total de carga dos pedidos na fila de carga.
         return self.base_load + self.gamma * units
 
     def unload_time(self, units):
@@ -58,4 +63,6 @@ class Location:
         Returns:
             int: Total unloading time (base_unload + delta * units)
         """
+        # Aqui temos o calculo do tempo total de descarga, que é o tempo base de descarga padrão + o multiplicador delta que é para a descarga * a quantidade de unidades.
+        # Esse método é utilizado para calcular o tempo total de descarga dos pedidos na fila de descarga.
         return self.base_unload + self.delta * units

@@ -28,6 +28,10 @@ class Order:
             due_time (int): Deadline for order delivery
             units (int): Number of units/cargo to be transported
         """
+        # Nessa parte pegamos os dados do pedido e iniciamos os atributos do order, que são o ID do pedido, 
+        # a origem, o destino, o tempo de liberação, o tempo do vencimenta, a quantidade de unidades e o tempo para a entrega
+        # Todos esses atributos são utilizados para gerenciar o pedido na simulação, e o tempo de entrega inicial é 0 pois ainda não saiu do centro de distribuição.
+        # O tempo de entrega será atualizado quando o pedido for entregue.
         self.order_id = order_id
         self.origin = origin
         self.destination = destination
@@ -43,4 +47,6 @@ class Order:
         Returns:
             str: String describing the order with origin, destination, and units
         """
+        # Aqui ele está definindo como o pedido será representado em forma de string, que é utilizado nos testes.
+        # Isso facilita a visualização dos pedidos na simulação e nos testes.
         return f"Order {self.order_id}: {self.origin} -> {self.destination}, {self.units} units"
