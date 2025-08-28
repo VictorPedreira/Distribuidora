@@ -13,7 +13,7 @@ class Policy:
         fleet (list): List of available vehicles
     """
     
-    def __init__(self, locations, fleet):
+    def __init__(self, locations, fleet, arcs, orders, from_location, to_location, transit_time):
         """
         Initialize a new Policy instance.
         
@@ -25,61 +25,85 @@ class Policy:
         # Esses atributos são utilizados para gerenciar as decisões de roteamento dos veículos na simulação.
         self.locations = locations
         self.fleet = fleet
+        self.arcs = arcs
+        self.orders = orders
+        self.from_location = from_location
+        self.to_location = to_location
+        self.transit_time = transit_time
 
-    def choose_actions(self, vehicle, now):
-        """
-        Choose actions for a vehicle at a given time.
-        
-        This method determines what actions a vehicle should take,
-        including unloading orders, loading new orders, and selecting
-        the next location to visit.
-        
-        Args:
-            vehicle: Vehicle object to make decisions for
-            now (int): Current simulation time
-            
-        Returns:
-            tuple: (unloads, loads, next_location) where:
-                - unloads: list of orders to unload
-                - loads: list of orders to load
-                - next_location: next location to visit
-        """
-        # Aqui temos a lógica de decisão do veiculo, onde ele ira descarregar pedidos, carregar novos pedidos e selecionar a próxima localização.
-        # Inicializa as listas de pedidos a serem descarregados e carregados, e define a próxima localização como a localização atual do veículo.
-        # Essas listas são utilizadas para gerenciar os pedidos que o veículo irá processar na simulação.
-        unloads = []
-        loads = []
-        next_location = vehicle.current_location
-        # Descarrega pedidos na localização atual do veículo
-        # Aqui ele chama o método unload do veículo, que irá descarregar os pedidos na localização atual.
-        # O método unload retorna uma lista de pedidos que foram descarregados com sucesso.
-        unloads = vehicle.unload(self.locations[vehicle.current_location])
-        # Carrega novos pedidos na localização atual do veículo
-        # Aqui ele itera sobre a fila de carga da localização atual do veículo e tenta carregar os pedidos.
-        for order in self.locations[vehicle.current_location].load_queue:
-            if vehicle.load_order(order):
-                loads.append(order)
-        # Atualiza a localização atual do veículo
-        next_location = self.get_next_location(vehicle.current_location)
-        # Atualiza a localização do veículo para a próxima localização
-        return unloads, loads, next_location
 
-    def get_next_location(self, current_location):
-        """
-        Determine the next location for a vehicle to visit.
+    def calculo_trajeto(self, from_location, to_location, transit_time):
+        trajeto = {}
+        for i in range(len(from_location)):
+            trajeto[(from_location[i], to_location[i])] = transit_time[i]
+        print(trajeto)
+        return trajeto
         
-        This method implements the routing logic to decide which location
-        a vehicle should visit next. Currently uses a simple random selection
-        but can be enhanced with optimization algorithms.
+      
+
+    # def choose_actions(self, vehicle, now):
+    #     """
+    #     Choose actions for a vehicle at a given time.
         
-        Args:
-            current_location (str): Current location identifier
+    #     This method determines what actions a vehicle should take,
+    #     including unloading orders, loading new orders, and selecting
+    #     the next location to visit.
+        
+    #     Args:
+    #         vehicle: Vehicle object to make decisions for
+    #         now (int): Current simulation time
             
-        Returns:
-            str: Next location identifier to visit
-        """
-        # Aqui o codigo escolhe aleatoriamente a próxima localização para o veículo visitar.
-        return random.choice(list(self.locations.keys()))
+    #     Returns:
+    #         tuple: (unloads, loads, next_location) where:
+    #             - unloads: list of orders to unload
+    #             - loads: list of orders to load
+    #             - next_location: next location to visit
+    #     """
+    #     # Aqui temos a lógica de decisão do veiculo, onde ele ira descarregar pedidos, carregar novos pedidos e selecionar a próxima localização.
+    #     # Inicializa as listas de pedidos a serem descarregados e carregados, e define a próxima localização como a localização atual do veículo.
+    #     # Essas listas são utilizadas para gerenciar os pedidos que o veículo irá processar na simulação.
+    #     time_to_next_location = []
+    #     unloads = []
+    #     loads = []
+    #     next_location = vehicle.current_location
+    #     # Descarrega pedidos na localização atual do veículo
+    #     # Aqui ele chama o método unload do veículo, que irá descarregar os pedidos na localização atual.
+    #     # O método unload retorna uma lista de pedidos que foram descarregados com sucesso.
+    #     unloads = vehicle.unload(self.locations[vehicle.current_location])
+    #     # Carrega novos pedidos na localização atual do veículo
+    #     for from_location, to_location, transit_time in self.arcs:
+    #         time_to_next_location.append(from_location, to_location, transit_time)
+
+ 
+    #     print(time_to_next_location)
+            
+        
+        
+    #     # Aqui ele itera sobre a fila de carga da localização atual do veículo e tenta carregar os pedidos.
+    #     for order in self.locations[vehicle.current_location].load_queue:
+    #         if vehicle.load_order(order):
+    #             loads.append(order)
+    #     # Atualiza a localização atual do veículo
+    #     next_location = self.get_next_location(vehicle.current_location)
+    #     # Atualiza a localização do veículo para a próxima localização
+    #     return unloads, loads, next_location
+
+    # def get_next_location(self, current_location):
+    #     """
+    #     Determine the next location for a vehicle to visit.
+        
+    #     This method implements the routing logic to decide which location
+    #     a vehicle should visit next. Currently uses a simple random selection
+    #     but can be enhanced with optimization algorithms.
+        
+    #     Args:
+    #         current_location (str): Current location identifier
+            
+    #     Returns:
+    #         str: Next location identifier to visit
+    #     """
+    #     # Aqui o codigo escolhe aleatoriamente a próxima localização para o veículo visitar.
+    #     return random.choice(list(self.locations.keys()))
     
 # class MinhaPolicy(Policy):
 #     def choose_actions(self, vehicle, now, **args):

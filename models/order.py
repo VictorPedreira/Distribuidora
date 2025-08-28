@@ -50,3 +50,20 @@ class Order:
         # Aqui ele está definindo como o pedido será representado em forma de string, que é utilizado nos testes.
         # Isso facilita a visualização dos pedidos na simulação e nos testes.
         return f"Order {self.order_id}: {self.origin} -> {self.destination}, {self.units} units"
+    
+    def calculo_prioridade(self, now):
+        """
+        Calculate the priority of the order based on current time.
+        
+        Args:
+            now (int): Current simulation time
+            
+        Returns:
+            float: Priority score (higher means more urgent)
+        """
+        # Aqui ele está calculando a prioridade do pedido com base no tempo atual da simulação.
+        # A prioridade é calculada como o inverso do tempo restante até o vencimento do pedido.
+        # Isso significa que pedidos com prazos mais próximos terão prioridades mais altas.
+        time_remaining = self.due_time - now
+        if time_remaining <= 0:
+            return float('inf')
